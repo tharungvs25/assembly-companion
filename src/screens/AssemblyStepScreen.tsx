@@ -28,11 +28,11 @@ export default function AssemblyStepScreen({ navigation, route }: Props) {
   const [currentStep, setCurrentStep] = useState(1);
   const totalSteps = 24;
 
-  // Sample video URL - replace with your actual video URLs
+  // Get the AI tutorial video for each step
   const getVideoUrl = (step: number) => {
-    // Using a sample video URL from Expo's examples
-    // Replace these with your actual assembly tutorial videos
-    return 'https://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4';
+    // Using the local AI video tutorial
+    // You can add different videos for different steps by creating a mapping
+    return require('../../assets/ai-video.mp4');
   };
 
   const handleNext = () => {

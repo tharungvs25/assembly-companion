@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Video, ResizeMode, AVPlaybackStatus } from 'expo-av';
 
 interface AIVideoPlayerProps {
-  videoUrl: string;
+  videoUrl: string | number; // Allow both URI string and local require() number
   stepNumber: number;
   onComplete?: () => void;
 }
@@ -71,7 +71,7 @@ export const AIVideoPlayer: React.FC<AIVideoPlayerProps> = ({
       <View style={styles.videoWrapper}>
         <Video
           ref={videoRef}
-          source={{ uri: videoUrl }}
+          source={typeof videoUrl === 'string' ? { uri: videoUrl } : videoUrl}
           style={styles.video}
           useNativeControls
           resizeMode={ResizeMode.CONTAIN}
