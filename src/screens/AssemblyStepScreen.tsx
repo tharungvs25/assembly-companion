@@ -9,6 +9,7 @@ import {
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import { RootStackParamList } from '../types';
+import { AIVideoPlayer } from '../components/AIVideoPlayer';
 
 type AssemblyStepScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
@@ -26,6 +27,13 @@ export default function AssemblyStepScreen({ navigation, route }: Props) {
   const { productId } = route.params;
   const [currentStep, setCurrentStep] = useState(1);
   const totalSteps = 24;
+
+  // Sample video URL - replace with your actual video URLs
+  const getVideoUrl = (step: number) => {
+    // Using a sample video URL from Expo's examples
+    // Replace these with your actual assembly tutorial videos
+    return 'https://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4';
+  };
 
   const handleNext = () => {
     if (currentStep < totalSteps) {
@@ -63,6 +71,16 @@ export default function AssemblyStepScreen({ navigation, route }: Props) {
       <ScrollView style={styles.content}>
         <View style={styles.stepCard}>
           <Text style={styles.stepTitle}>Step {currentStep}</Text>
+          
+          {/* AI-Powered Video Tutorial */}
+          <AIVideoPlayer
+            videoUrl={getVideoUrl(currentStep)}
+            stepNumber={currentStep}
+            onComplete={() => {
+              // Optional: Auto-advance to next step when video completes
+            }}
+          />
+
           <Text style={styles.stepDescription}>
             {currentStep === 1
               ? 'Prepare the work area and gather all necessary tools and components.'
